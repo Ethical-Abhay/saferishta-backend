@@ -17,7 +17,7 @@ function generateUID() {
   return "SR-" + Date.now();
 }
 
-// ✅ CREATE CASE (DB me save karega)
+// ✅ CREATE CASE
 app.post("/create-case", async (req, res) => {
   try {
     const { description } = req.body;
@@ -26,12 +26,7 @@ app.post("/create-case", async (req, res) => {
 
     const { data, error } = await supabase
       .from("cases")
-      .insert([
-        {
-          uid,
-          description
-        }
-      ])
+      .insert([{ uid, description }])
       .select();
 
     if (error) {
@@ -47,7 +42,7 @@ app.post("/create-case", async (req, res) => {
   }
 });
 
-// ✅ GET CASE (DB se fetch karega)
+// ✅ GET CASE
 app.get("/case/:uid", async (req, res) => {
   try {
     const { data, error } = await supabase
@@ -67,14 +62,7 @@ app.get("/case/:uid", async (req, res) => {
   }
 });
 
-// home
-app.get("/", (req, res) => {
-  res.send("SafeRishta Backend Running 🚀");
-});
-
-app.listen(5000, () => {
-  console.log("Server running on http://localhost:5000");
-});
+// ✅ POLICE LOGIN
 app.post("/police-login", async (req, res) => {
   const { badge_id } = req.body;
 
@@ -89,4 +77,14 @@ app.post("/police-login", async (req, res) => {
   }
 
   res.json({ msg: "Login success", officer: data });
+});
+
+// home
+app.get("/", (req, res) => {
+  res.send("SafeRishta Backend Running 🚀");
+});
+
+// ✅ SERVER START (FINAL)
+app.listen(process.env.PORT || 5000, () => {
+  console.log("Server running 🚀");
 });
